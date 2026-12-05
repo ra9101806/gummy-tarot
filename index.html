@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>やっぱりグミが好き</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
 <style>
-  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; background: #fff; color: #333; line-height: 1.7; }
+  body { font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; background: #fff; color: #333; line-height: 1.7; }
   h1 { font-size: 22px; text-align: center; margin-bottom: 4px; }
   .sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 24px; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
@@ -58,9 +61,8 @@
   @keyframes dropBounce { 0% { transform: translateY(-56px); opacity: 0; } 55% { transform: translateY(0); opacity: 1; } 75% { transform: translateY(-15px); } 100% { transform: translateY(0); } }
   #essay { margin-top: 16px; border-top: 1px dashed #ddd; padding-top: 12px; font-size: 14px; }
   #essay .none { color: #999; }
-  .poem { text-align: center; font-size: 30px; font-weight: 700; line-height: 1.8; padding: 34px 12px 0; margin-top: 10px; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
-.poemComment { text-align: center; color: #333; font-size: 17px; margin-top: 26px; padding-bottom: 0; }
-.poemNote { text-align: center; color: #999; font-size: 12.5px; margin-top: 30px; padding-bottom: 34px; }
+  .poem { text-align: center; font-size: 36px; font-weight: 800; line-height: 1.8; padding: 48px 12px 0; margin-top: 14px; font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.poemComment { text-align: center; color: #333; font-size: 20px; margin-top: 38px; padding-bottom: 52px; }
 .reviewLinks { text-align: center; margin: 2px 0 6px; font-size: 14px; }
 .reviewLinks a { color: #c0392b; }
 .affLinks { margin-top: 14px; font-size: 13px; line-height: 2; }
@@ -73,7 +75,7 @@
 </head>
 <body>
 <h1>やっぱりグミが好き</h1>
-<p class="sub">（第55版）</p>
+<p class="sub">（第56版）</p>
 
 <div class="modes">
   <button id="modePick" class="modeBtn active">選ぶ</button>
@@ -105,7 +107,6 @@
   <div class="pair" id="pairTitle"></div>
   <div id="poemBody" class="poem" style="display:none"></div>
   <div id="poemComment" class="poemComment" style="display:none"></div>
-  <div id="poemNote" class="poemNote" style="display:none">二つのグミの組み合わせで、自由律俳句が出来上がります。</div>
   <div id="essay">
     <div id="columnBody"></div>
   </div>
@@ -298,13 +299,11 @@ function render() {
     pairTitleEl.textContent = `${a.gummy} × ${b.gummy}`;
     const poemBody = document.getElementById("poemBody");
     const poemComment = document.getElementById("poemComment");
-    const poemNote = document.getElementById("poemNote");
     const essayEl = document.getElementById("essay");
     const colWrap = document.getElementById("columnBody");
     if (lastGacha) {
       pairTitleEl.style.display = "none";
       essayEl.style.display = "none";
-      poemNote.style.display = "block";
       poemBody.textContent = (WORDS[a.n] ? WORDS[a.n][0] : "") + (WORDS[b.n] ? WORDS[b.n][1] : "");
       poemBody.style.display = "block";
       const hc = HAIKU_COMMENTS[a.n + "-" + b.n];
@@ -314,7 +313,6 @@ function render() {
     } else {
       pairTitleEl.style.display = "block";
       essayEl.style.display = "block";
-      poemNote.style.display = "none";
       poemBody.style.display = "none";
       poemComment.style.display = "none";
       colWrap.style.display = "block";
