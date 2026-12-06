@@ -75,7 +75,7 @@
 </head>
 <body>
 <h1>やっぱりグミが好き</h1>
-<p class="sub">（第64版）</p>
+<p class="sub">（第65版）</p>
 
 <div class="modes">
   <button id="modePick" class="modeBtn active">選ぶ</button>
@@ -318,21 +318,12 @@ function render() {
       } else {
         poemLong.style.display = "none";
       }
-      const poemLong = document.getElementById("poemLong");
-      const hl = HAIKU_LONG[a.n + "-" + b.n];
-      if (hl) {
-        poemLong.innerHTML = '<div class="atari">🎉 当たり</div>' + hl.split(/\n\s*\n/).map(t => "<p>" + t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>") + "</p>").join("");
-        poemLong.style.display = "block";
-      } else {
-        poemLong.style.display = "none";
-      }
       colWrap.style.display = "none";
     } else {
       pairTitleEl.style.display = "block";
       essayEl.style.display = "block";
       poemBody.style.display = "none";
       poemComment.style.display = "none";
-      document.getElementById("poemLong").style.display = "none";
       document.getElementById("poemLong").style.display = "none";
       colWrap.style.display = "block";
     }
