@@ -69,6 +69,9 @@
 #result .pairLink { font-size: 14px; font-weight: normal; line-height: 1.5; margin-top: 2px; }
 #result .pairLink a { color: #c0392b; }
 .reviewLinks a { color: #c0392b; }
+#gachaLinks { display: grid; grid-template-columns: 100px 100px; justify-content: center; column-gap: 26px; font-size: 13px; line-height: 1.5; }
+#gachaLinks > div { min-width: 0; overflow-wrap: anywhere; }
+#gachaLinks:empty { display: none; }
 .affLinks { margin-top: 14px; font-size: 13px; line-height: 2; }
 .noteTitle { font-weight: bold; margin-bottom: 0.5em; }
 .noteLink { margin-top: 0.8em; font-size: 0.9em; }
@@ -87,7 +90,7 @@
 </head>
 <body>
 <h1>やっぱりグミが好き</h1>
-<p class="sub">（第70版）</p>
+<p class="sub">（第71版）</p>
 
 <div class="modes">
   <button id="modePick" class="modeBtn active">選ぶ</button>
@@ -374,10 +377,12 @@ function render() {
     }
     const aff = [a, b].filter(c => AFF_LINKS[c.n]).map(c => `<a href="${AFF_LINKS[c.n]}" target="_blank" rel="nofollow sponsored noopener">${c.gummy} をAmazonで見る</a>`).join("<br>");
     if (aff) colBody.innerHTML += `<div class="affLinks">${aff}<span class="pr">（PR）</span></div>`;
-    const rl = [a, b].filter(c => NOTE_LINKS[c.n]).map(c => `<a href="${NOTE_LINKS[c.n]}" target="_blank" rel="noopener">${c.gummy}のレビュー記事</a>`).join("　");
     const gl = document.getElementById("gachaLinks");
-    if (lastGacha) { gl.innerHTML = rl; }
-    else { gl.innerHTML = ""; }
+    if (lastGacha && (NOTE_LINKS[a.n] || NOTE_LINKS[b.n])) {
+      gl.innerHTML = `<div>${reviewLink(a)}</div><div>${reviewLink(b)}</div>`;
+    } else {
+      gl.innerHTML = "";
+    }
     result.style.display = "block";
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } else {
