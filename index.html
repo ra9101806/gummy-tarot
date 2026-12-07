@@ -83,7 +83,7 @@
 </head>
 <body>
 <h1>やっぱりグミが好き</h1>
-<p class="sub">（第67版）</p>
+<p class="sub">（第68版）</p>
 
 <div class="modes">
   <button id="modePick" class="modeBtn active">選ぶ</button>
@@ -304,6 +304,14 @@ function render() {
   });
   if (selected.length === 2) {
     const a = CARDS[selected[0]], b = CARDS[selected[1]];
+    const evKey = (lastGacha ? "gacha" : "pick") + ":" + a.n + "-" + b.n;
+    if (evKey !== window.__lastCountedPair) {
+      window.__lastCountedPair = evKey;
+      if (typeof gtag === "function") {
+        gtag("event", lastGacha ? "gacha_result" : "pick_result", { pair: a.gummy + " \u00d7 " + b.gummy });
+        if (lastGacha && HAIKU_LONG[a.n + "-" + b.n]) gtag("event", "atari_hit", { pair: a.gummy + " \u00d7 " + b.gummy });
+      }
+    }
     const pairTitleEl = document.getElementById("pairTitle");
     pairTitleEl.textContent = `${a.gummy} × ${b.gummy}`;
     const poemBody = document.getElementById("poemBody");
@@ -364,6 +372,7 @@ function render() {
     result.style.display = "block";
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } else {
+    window.__lastCountedPair = null;
     result.style.display = "none";
     document.getElementById("gachaLinks").innerHTML = "";
   }
