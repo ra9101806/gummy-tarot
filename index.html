@@ -64,6 +64,10 @@
 .poemLong .atari { text-align: center; font-size: 22px; font-weight: 800; color: #d33; margin-bottom: 18px; }
 .poemLong p { margin: 0 0 1em; }
 .reviewLinks { text-align: center; margin: 2px 0 6px; font-size: 14px; }
+#result .pairGrid { display: grid; grid-template-columns: minmax(0, auto) auto minmax(0, auto); justify-content: center; column-gap: 8px; align-items: start; }
+#result .pairName, #result .pairLink { min-width: 0; text-align: center; overflow-wrap: anywhere; }
+#result .pairLink { font-size: 14px; font-weight: normal; line-height: 1.5; margin-top: 2px; }
+#result .pairLink a { color: #c0392b; }
 .reviewLinks a { color: #c0392b; }
 .affLinks { margin-top: 14px; font-size: 13px; line-height: 2; }
 .noteTitle { font-weight: bold; margin-bottom: 0.5em; }
@@ -83,7 +87,7 @@
 </head>
 <body>
 <h1>やっぱりグミが好き</h1>
-<p class="sub">（第69版）</p>
+<p class="sub">（第70版）</p>
 
 <div class="modes">
   <button id="modePick" class="modeBtn active">選ぶ</button>
@@ -313,7 +317,12 @@ function render() {
       }
     }
     const pairTitleEl = document.getElementById("pairTitle");
-    pairTitleEl.textContent = `${a.gummy} × ${b.gummy}`;
+    const reviewLink = c => NOTE_LINKS[c.n] ? `<a href="${NOTE_LINKS[c.n]}" target="_blank" rel="noopener">${c.gummy}のレビュー記事</a>` : "";
+    if (!lastGacha && (NOTE_LINKS[a.n] || NOTE_LINKS[b.n])) {
+      pairTitleEl.innerHTML = `<div class="pairGrid"><div class="pairName">${a.gummy}</div><div>×</div><div class="pairName">${b.gummy}</div><div class="pairLink">${reviewLink(a)}</div><div></div><div class="pairLink">${reviewLink(b)}</div></div>`;
+    } else {
+      pairTitleEl.textContent = `${a.gummy} × ${b.gummy}`;
+    }
     const poemBody = document.getElementById("poemBody");
     const poemComment = document.getElementById("poemComment");
     const essayEl = document.getElementById("essay");
@@ -368,7 +377,7 @@ function render() {
     const rl = [a, b].filter(c => NOTE_LINKS[c.n]).map(c => `<a href="${NOTE_LINKS[c.n]}" target="_blank" rel="noopener">${c.gummy}のレビュー記事</a>`).join("　");
     const gl = document.getElementById("gachaLinks");
     if (lastGacha) { gl.innerHTML = rl; }
-    else { gl.innerHTML = ""; if (rl) colBody.innerHTML += `<div class="reviewLinks">${rl}</div>`; }
+    else { gl.innerHTML = ""; }
     result.style.display = "block";
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } else {
